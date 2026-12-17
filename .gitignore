@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# environment (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# build output and reports
+dist/
+build/
+coverage/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# uploads (later phases keep documents in object storage, not in Git)
+uploads/

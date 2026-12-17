@@ -1,0 +1,33 @@
+# Render blueprint for the API (staging/production). Frontend deploys separately on Vercel (frontend/vercel.json).
+# MySQL is NOT provisioned here: Render's managed databases are PostgreSQL, so use an external managed MySQL
+# provider and set the DB_* variables below (see Blueprint I.1 caveat / OD-27).
+services:
+  - type: web
+    name: spl-hub-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: '3306'
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false # e.g. https://spl-hub.vercel.app
+      - key: SESSION_SECRET
+        generateValue: true # random value, at least 32 characters
+      - key: APP_URL
+        sync: false # public URL of the web app, e.g. https://spl-hub.vercel.app (used in reset links)
+      # Web and API on different domains: set COOKIE_SAME_SITE=none (cookies are Secure in production).
+      - key: COOKIE_SAME_SITE
+        value: lax

@@ -1,0 +1,58 @@
+{
+  "name": "spl-hub-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SPL Hub REST API (Node.js, Express, MySQL)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon --watch src --watch .env src/server.js",
+    "test": "jest --runInBand",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:create": "node scripts/createDatabase.js",
+    "db:migrate": "knex migrate:latest",
+    "db:rollback": "knex migrate:rollback",
+    "db:seed": "knex seed:run",
+    "db:setup": "npm run db:create && npm run db:migrate && npm run db:seed",
+    "db:reset": "knex migrate:rollback --all && npm run db:migrate && npm run db:seed",
+    "test:db": "cross-env RUN_DB_TESTS=true jest --runInBand",
+    "admin:create": "node scripts/createAdmin.js",
+    "secrets:generate": "node scripts/generateSecrets.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^8.0.0",
+    "knex": "^3.1.0",
+    "mysql2": "^3.11.3",
+    "pino": "^9.5.0",
+    "pino-http": "^10.3.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.14.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.14.0",
+    "globals": "^15.12.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.7",
+    "pino-pretty": "^11.3.0",
+    "prettier": "^3.3.3",
+    "supertest": "^7.0.0"
+  }
+}

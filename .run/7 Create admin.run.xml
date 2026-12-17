@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="7 Create admin" type="js.build_tools.npm">
+    <package-json value="$PROJECT_DIR$/backend/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="admin:create" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs>
+      <env name="BOOTSTRAP_ADMIN_EMAIL" value="admin@iit.test" />
+      <env name="BOOTSTRAP_ADMIN_NAME" value="Ada Admin" />
+      <env name="BOOTSTRAP_ADMIN_PASSWORD" value="Admin-pass-2026" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>
